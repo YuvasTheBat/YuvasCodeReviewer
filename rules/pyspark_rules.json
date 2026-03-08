@@ -1,0 +1,90 @@
+{
+  "pyspark": [
+    {
+      "rule_id": "PS001",
+      "rule_name": "No collect()",
+      "severity": "Critical",
+      "description": "Avoid using collect() as it brings all data to driver memory and can cause OOM errors"
+    },
+    {
+      "rule_id": "PS002",
+      "rule_name": "Specify write mode",
+      "severity": "Critical",
+      "description": "Always specify write mode (overwrite, append) when writing DataFrames"
+    },
+    {
+      "rule_id": "PS003",
+      "rule_name": "Avoid UDFs",
+      "severity": "High",
+      "description": "Avoid Python UDFs as they break Spark optimization. Use built-in Spark SQL functions instead"
+    },
+    {
+      "rule_id": "PS004",
+      "rule_name": "Cache multi-use DFs",
+      "severity": "High",
+      "description": "DataFrames used multiple times should be cached/persisted to avoid recomputation"
+    },
+    {
+      "rule_id": "PS005",
+      "rule_name": "Broadcast small tables",
+      "severity": "High",
+      "description": "Use broadcast() for small lookup tables in joins to avoid shuffle"
+    },
+    {
+      "rule_id": "PS006",
+      "rule_name": "Descriptive names",
+      "severity": "Medium",
+      "description": "Use descriptive variable names for DataFrames (avoid df1, df2, temp, etc.)"
+    },
+    {
+      "rule_id": "PS007",
+      "rule_name": "Handle nulls",
+      "severity": "Medium",
+      "description": "Explicitly handle null values using fillna(), dropna(), or isNull() checks"
+    },
+    {
+      "rule_id": "PS008",
+      "rule_name": "No wildcard imports",
+      "severity": "Medium",
+      "description": "Avoid 'from pyspark.sql.functions import *'. Import only what you need"
+    },
+    {
+      "rule_id": "PS009",
+      "rule_name": "snake_case columns",
+      "severity": "Low",
+      "description": "Column names should follow snake_case convention"
+    }
+  ],
+  "python": [
+    {
+      "rule_id": "PY001",
+      "rule_name": "No hardcoded credentials",
+      "severity": "Critical",
+      "description": "Never hardcode passwords, tokens, API keys, or secrets in source code"
+    },
+    {
+      "rule_id": "PY002",
+      "rule_name": "Error handling",
+      "severity": "High",
+      "description": "Use try/except blocks for operations that can fail (file I/O, network calls, DB operations)"
+    },
+    {
+      "rule_id": "PY003",
+      "rule_name": "No unused imports",
+      "severity": "Medium",
+      "description": "Remove imports that are not used anywhere in the file"
+    },
+    {
+      "rule_id": "PY004",
+      "rule_name": "Use logging",
+      "severity": "Medium",
+      "description": "Use the logging module instead of print() statements for observability"
+    },
+    {
+      "rule_id": "PY005",
+      "rule_name": "Add docstrings",
+      "severity": "Low",
+      "description": "All functions and classes should have docstrings explaining purpose, args, and return values"
+    }
+  ]
+}

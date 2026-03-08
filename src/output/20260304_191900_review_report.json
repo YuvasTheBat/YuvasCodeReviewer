@@ -1,0 +1,156 @@
+[
+  {
+    "s_no": 1,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS008",
+    "rule_name": "No wildcard imports",
+    "code_snippet": "from pyspark.sql.functions import *",
+    "violation_reason": "Wildcard import is used; only necessary PySpark SQL functions should be explicitly imported.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 2,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY003",
+    "rule_name": "No unused imports",
+    "code_snippet": "import requests\nimport matplotlib.pyplot as plt",
+    "violation_reason": "The 'requests' and 'matplotlib.pyplot as plt' modules are imported but never used in the code.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 3,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY001",
+    "rule_name": "No hardcoded credentials",
+    "code_snippet": "db_password = 'SuperSecret@99'\napi_key = 'sk-abc123xyz-hardcoded'",
+    "violation_reason": "Credentials (database password and API key) are hardcoded directly in the script.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 4,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS006",
+    "rule_name": "Descriptive names",
+    "code_snippet": "df1 = spark.read.csv('dbfs:/mnt/sales/2024.csv', header=True)\ndf2 = spark.read.csv('dbfs:/mnt/products/products.csv', header=True)",
+    "violation_reason": "DataFrames are named 'df1' and 'df2', which are not descriptive; meaningful variable names should be used.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 5,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS005",
+    "rule_name": "Broadcast small tables",
+    "code_snippet": "joined = df1.join(df2, df1.product_id == df2.ProductID, 'left')",
+    "violation_reason": "No broadcast is used for the likely small 'df2' table in the join, which can lead to unnecessary shuffling.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 6,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS007",
+    "rule_name": "Handle nulls",
+    "code_snippet": "filtered = joined.filter(joined.Amount > 100)",
+    "violation_reason": "No explicit handling of nulls before filtering on 'Amount'; may produce incorrect results or errors.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 7,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS004",
+    "rule_name": "Cache multi-use DFs",
+    "code_snippet": "total = filtered.groupBy('Region').sum('Amount')\ncount = filtered.groupBy('Region').count()",
+    "violation_reason": "'filtered' DataFrame is used multiple times for expensive aggregations without being cached to avoid recomputation.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 8,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS003",
+    "rule_name": "Avoid UDFs",
+    "code_snippet": "def format_region(val):\n    return val.strip().upper()",
+    "violation_reason": "A Python UDF is defined and used where built-in Spark SQL string functions could be used for better optimization.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 9,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS001",
+    "rule_name": "No collect()",
+    "code_snippet": "result = total.collect()",
+    "violation_reason": "The use of collect() can overwhelm the driver node memory by retrieving all records at once.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 10,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS002",
+    "rule_name": "Specify write mode",
+    "code_snippet": "total.write.parquet('dbfs:/mnt/output/sales_summary')",
+    "violation_reason": "No write mode (e.g., 'overwrite', 'append') specified when writing the DataFrame; this can result in inadvertent failures.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 11,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY004",
+    "rule_name": "Use logging",
+    "code_snippet": "print(result)",
+    "violation_reason": "print() is used for output; logging module should be used for observability in production code.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 12,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY004",
+    "rule_name": "Use logging",
+    "code_snippet": "print('ETL completed successfully')",
+    "violation_reason": "print() is used for status notification; should use Python logging for production workloads.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 13,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY005",
+    "rule_name": "Add docstrings",
+    "code_snippet": "def save_results(df, path):",
+    "violation_reason": "Function missing a docstring that describes its purpose, parameters, and return value.",
+    "severity_level": "Low",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  },
+  {
+    "s_no": 14,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY002",
+    "rule_name": "Error handling",
+    "code_snippet": "def save_results(df, path):\n    df.write.parquet(path)",
+    "violation_reason": "Function performing file I/O without wrapping potential failures in try/except block.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T19:18:36.596096"
+  }
+]

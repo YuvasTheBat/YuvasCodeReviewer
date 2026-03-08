@@ -1,0 +1,178 @@
+[
+  {
+    "s_no": 1,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS008",
+    "rule_name": "No wildcard imports",
+    "code_snippet": "from pyspark.sql.functions import *",
+    "violation_reason": "Wildcard imports from pyspark.sql.functions should be avoided to prevent namespace pollution.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 2,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY003",
+    "rule_name": "No unused imports",
+    "code_snippet": "import requests\nimport matplotlib.pyplot as plt",
+    "violation_reason": "The imports 'requests' and 'matplotlib.pyplot' are not used anywhere in the code.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 3,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY001",
+    "rule_name": "No hardcoded credentials",
+    "code_snippet": "db_password = 'SuperSecret@99'\napi_key = 'sk-abc123xyz-hardcoded'",
+    "violation_reason": "Hardcoded credentials (database password and API key) are present in the code.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 4,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS006",
+    "rule_name": "Descriptive names",
+    "code_snippet": "df1 = spark.read.csv('dbfs:/mnt/sales/2024.csv', header=True)\ndf2 = spark.read.csv('dbfs:/mnt/products/products.csv', header=True)",
+    "violation_reason": "DataFrame variables 'df1' and 'df2' should have descriptive names.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 5,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS005",
+    "rule_name": "Broadcast small tables",
+    "code_snippet": "joined = df1.join(df2, df1.product_id == df2.ProductID, 'left')",
+    "violation_reason": "Small lookup table 'df2' should be broadcasted during join to avoid unnecessary shuffle.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 6,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS007",
+    "rule_name": "Handle nulls",
+    "code_snippet": "filtered = joined.filter(joined.Amount > 100)",
+    "violation_reason": "Null values are not explicitly handled in the filtering operation.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 7,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS004",
+    "rule_name": "Cache multi-use DFs",
+    "code_snippet": "total = filtered.groupBy('Region').sum('Amount')\ncount = filtered.groupBy('Region').count()",
+    "violation_reason": "The DataFrame 'filtered' is used multiple times without being cached or persisted.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 8,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS003",
+    "rule_name": "Avoid UDFs",
+    "code_snippet": "from pyspark.sql.functions import udf\nfrom pyspark.sql.types import StringType",
+    "violation_reason": "User-defined functions (UDFs) are used instead of built-in Spark SQL functions, which breaks optimizations.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 9,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS003",
+    "rule_name": "Avoid UDFs",
+    "code_snippet": "def format_region(val):\n    return val.strip().upper()",
+    "violation_reason": "A Python UDF 'format_region' is defined and used, which should be replaced with built-in functions.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 10,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS003",
+    "rule_name": "Avoid UDFs",
+    "code_snippet": "format_region_udf = udf(format_region, StringType())\ntotal = total.withColumn('Region', format_region_udf(total.Region))",
+    "violation_reason": "Applying a Python UDF to transform columns instead of using Spark built-in functions.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 11,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS001",
+    "rule_name": "No collect()",
+    "code_snippet": "result = total.collect()",
+    "violation_reason": "collect() brings all DataFrame data to the driver node, risking OOM errors.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 12,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY004",
+    "rule_name": "Use logging",
+    "code_snippet": "print(result)",
+    "violation_reason": "Direct print statements should be replaced with logging for better observability.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 13,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PS002",
+    "rule_name": "Specify write mode",
+    "code_snippet": "total.write.parquet('dbfs:/mnt/output/sales_summary')",
+    "violation_reason": "Write mode (e.g., overwrite, append) is not specified during write operation.",
+    "severity_level": "Critical",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 14,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY004",
+    "rule_name": "Use logging",
+    "code_snippet": "print('ETL completed successfully')",
+    "violation_reason": "Direct print statements should be replaced with logging for better observability.",
+    "severity_level": "Medium",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 15,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY005",
+    "rule_name": "Add docstrings",
+    "code_snippet": "def save_results(df, path):\n    df.write.parquet(path)",
+    "violation_reason": "The function 'save_results' does not have a docstring explaining its purpose, arguments, and return values.",
+    "severity_level": "Low",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  },
+  {
+    "s_no": 16,
+    "file_name": "sample_etl.ipynb",
+    "rule_id": "PY002",
+    "rule_name": "Error handling",
+    "code_snippet": "def save_results(df, path):\n    df.write.parquet(path)",
+    "violation_reason": "No try/except block is present inside the function 'save_results', which performs a file write that can fail.",
+    "severity_level": "High",
+    "reviewer_comment": "",
+    "timestamp": "2026-03-04T18:59:13.538330"
+  }
+]
